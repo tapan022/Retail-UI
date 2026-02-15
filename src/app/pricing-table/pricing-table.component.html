@@ -1,0 +1,87 @@
+<h2>Pricing Search</h2>
+
+<div>
+
+  Store Id:
+  <input [(ngModel)]="searchModel.storeId">
+
+  SKU:
+  <input [(ngModel)]="searchModel.sku">
+
+  <button (click)="search()">Search</button>
+
+</div>
+
+<br>
+
+<table border="1" cellpadding="5">
+
+<thead>
+
+<tr>
+  <th>StoreId</th>
+  <th>SKU</th>
+  <th>Product Name</th>
+  <th>Price</th>
+  <th>Actions</th>
+</tr>
+
+</thead>
+
+<tbody>
+
+<tr *ngFor="let row of data">
+
+<td>{{row.storeId}}</td>
+
+<td>{{row.sku}}</td>
+
+<td>
+
+  <span *ngIf="editingRowId !== row.id">
+    {{row.productName}}
+  </span>
+
+  <input
+    *ngIf="editingRowId === row.id"
+    [(ngModel)]="row.productName">
+
+</td>
+
+<td>
+
+  <span *ngIf="editingRowId !== row.id">
+    {{row.price}}
+  </span>
+
+  <input
+    *ngIf="editingRowId === row.id"
+    [(ngModel)]="row.price"
+    type="number">
+
+</td>
+
+<td>
+
+<button *ngIf="editingRowId !== row.id"
+        (click)="edit(row)">
+  Edit
+</button>
+
+<button *ngIf="editingRowId === row.id"
+        (click)="save(row)">
+  Save
+</button>
+
+<button *ngIf="editingRowId === row.id"
+        (click)="cancel()">
+  Cancel
+</button>
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>

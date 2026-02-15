@@ -1,0 +1,26 @@
+<h2>Search Pricing</h2>
+
+Store Id:
+<input [(ngModel)]="storeId">
+
+SKU:
+<input [(ngModel)]="sku">
+
+<button (click)="search()">Search</button>
+
+<table border="1">
+<tr>
+  <th>StoreId</th>
+  <th>SKU</th>
+  <th>Product</th>
+  <th>Price</th>
+</tr>
+
+<tr *ngFor="let r of records">
+  <td>{{r.storeId}}</td>
+  <td>{{r.sku}}</td>
+  <td>{{r.productName}}</td>
+  <td>{{r.price}}</td>
+</tr>
+
+</table>
